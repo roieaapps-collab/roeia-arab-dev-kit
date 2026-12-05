@@ -1,0 +1,77 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  js:
+    name: JavaScript / TypeScript (Node)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        working-directory: packages/js
+        run: npm install
+      - name: Build CJS bundle
+        working-directory: packages/js
+        run: npm run build
+      - name: Run JS tests (shared vectors)
+        working-directory: packages/js
+        run: npm test
+
+  php:
+    name: PHP (plain suite)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, xml, curl, zip
+      - name: Run plain PHP suite (shared vectors)
+        run: php test/php/run.php
+
+  laravel:
+    name: PHP + Laravel (Testbench)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, xml, curl, zip
+      - name: Install Composer dependencies
+        working-directory: php
+        run: composer install --no-interaction --prefer-dist
+      - name: Run Laravel Testbench suite
+        working-directory: php
+        run: vendor/bin/phpunit
+
+  python:
+    name: Python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run Python tests (shared vectors)
+        working-directory: python
+        run: python -m unittest discover -s tests -v
+
+  dart:
+    name: Dart
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+      - name: Run Dart tests (shared vectors)
+        working-directory: dart
+        run: |
+          dart pub get
+          dart test
