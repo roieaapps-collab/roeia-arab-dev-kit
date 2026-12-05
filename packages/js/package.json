@@ -57,7 +57,7 @@
   },
   "scripts": {
     "build": "esbuild src/index.js --bundle --platform=neutral --format=cjs --outfile=dist/index.cjs && esbuild src/react.js --bundle --platform=neutral --format=cjs --external:react --outfile=dist/react.cjs && esbuild src/vue.js --bundle --platform=neutral --format=cjs --external:vue --outfile=dist/vue.cjs",
-    "test": "node --test \"../../test/js/*.test.js\""
+    "test": "node --test ../../test/js/*.test.js"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",
