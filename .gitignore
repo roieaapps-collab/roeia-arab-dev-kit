@@ -1,0 +1,9 @@
+node_modules/
+vendor/
+.dart_tool/
+__pycache__/
+*.pyc
+.pub-cache/
+build/
+.DS_Store
+*.log

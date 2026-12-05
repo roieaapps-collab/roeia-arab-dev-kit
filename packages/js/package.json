@@ -1,0 +1,80 @@
+{
+  "name": "roeia-arab-dev-kit",
+  "version": "1.0.0",
+  "description": "Arabic developer utilities for Saudi & Egyptian apps: phone/IBAN/VAT/ID validators, Arabic formatters, Hijri calendar, tafqeet (amount in words), ZATCA QR, Arabic text helpers. Zero dependencies, with React hooks and Vue composables.",
+  "license": "MIT",
+  "homepage": "https://roeia.com",
+  "repository": {
+    "directory": "packages/js",
+    "type": "git",
+    "url": "https://github.com/roieaapps-collab/roeia-arab-dev-kit.git"
+  },
+  "keywords": [
+    "arabic",
+    "rtl",
+    "saudi-arabia",
+    "egypt",
+    "hijri",
+    "zatca",
+    "tafqeet",
+    "iban",
+    "validators",
+    "react",
+    "vue"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js",
+      "require": "./dist/index.cjs",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json",
+    "./react": {
+      "types": "./src/react.d.ts",
+      "import": "./src/react.js",
+      "require": "./dist/react.cjs",
+      "default": "./src/react.js"
+    },
+    "./vue": {
+      "types": "./src/vue.d.ts",
+      "import": "./src/vue.js",
+      "require": "./dist/vue.cjs",
+      "default": "./src/vue.js"
+    }
+  },
+  "files": [
+    "src",
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "esbuild src/index.js --bundle --platform=neutral --format=cjs --outfile=dist/index.cjs && esbuild src/react.js --bundle --platform=neutral --format=cjs --external:react --outfile=dist/react.cjs && esbuild src/vue.js --bundle --platform=neutral --format=cjs --external:vue --outfile=dist/vue.cjs",
+    "test": "node --test \"../../test/js/*.test.js\""
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "vue": "^3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vue": "^3.5.13"
+  }
+}

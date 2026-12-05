@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حقيبة المبرمج العربي — Roeia Arab Dev Kit</title>
+<meta name="description" content="مكتبة مفتوحة المصدر من شركة رؤية: التحقق من الجوال والآيبان والهوية، التحويل الهجري، التفقيط، ورموز ZATCA — تعمل في Node وLaravel وPython وFlutter.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="حقيبة المبرمج العربي — الصفحة الرئيسية">
+      <img src="logo.svg" alt="شعار شركة رؤية" class="brand-logo" width="120" height="53">
+      <span class="brand-text">
+        <strong>حقيبة المبرمج العربي</strong>
+        <small dir="ltr">Roeia Arab Dev Kit</small>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="أقسام الصفحة">
+      <a href="#tools">الأدوات</a>
+      <a href="#try">جرّب بنفسك</a>
+      <a href="#code">الكود</a>
+      <a href="#install">التثبيت</a>
+    </nav>
+    <a class="btn btn-github" href="https://github.com/roieaapps-collab/roeia-arab-dev-kit" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      <span>GitHub</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">مكتبة مفتوحة المصدر من شركة رؤية</p>
+        <h1>كل ما يحتاجه مشروعك العربي، في حقيبة واحدة</h1>
+        <p class="hero-sub">تحقق من الجوال والآيبان والهوية، حوّل التواريخ الهجرية، فقّط المبالغ، وأنشئ رموز ZATCA — بنفس النتائج المضمونة في كل لغة.</p>
+        <ul class="lang-pills" aria-label="اللغات المدعومة">
+          <li dir="ltr">Node.js</li>
+          <li dir="ltr">TypeScript</li>
+          <li dir="ltr">Laravel</li>
+          <li dir="ltr">Python</li>
+          <li dir="ltr">Flutter</li>
+          <li dir="ltr">React</li>
+          <li dir="ltr">Vue</li>
+        </ul>
+        <div class="install-chip">
+          <code dir="ltr">npm install roeia-arab-dev-kit</code>
+          <button type="button" class="copy-btn" data-copy="npm install roeia-arab-dev-kit" aria-label="نسخ أمر التثبيت">نسخ</button>
+        </div>
+      </div>
+
+      <div class="hero-card reveal" aria-label="تجربة سريعة للتحقق من رقم جوال">
+        <p class="hero-card-title">جرّب الآن: تحقق من رقم جوال</p>
+        <label class="field-label" for="hero-phone">رقم الجوال</label>
+        <input id="hero-phone" class="text-input ltr-input" type="tel" dir="ltr" inputmode="tel" autocomplete="off"
+               placeholder="05xxxxxxxx" value="0512345678">
+        <div id="hero-phone-result" class="result-panel" aria-live="polite"></div>
+        <div class="sample-row">
+          <span class="sample-label">أمثلة:</span>
+          <button type="button" class="chip-btn" data-hero-sample="0512345678">سعودي</button>
+          <button type="button" class="chip-btn" data-hero-sample="01012345678">مصري</button>
+          <button type="button" class="chip-btn" data-hero-sample="+971501234567">إماراتي</button>
+          <button type="button" class="chip-btn" data-hero-sample="12345">غير صحيح</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Bento tools ===== -->
+  <section class="section" id="tools">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>الأدوات</h2>
+        <p>ست مجموعات تغطي أكثر ما يتكرر في المشاريع العربية. اضغط أي بطاقة للوصول إلى تجربتها المباشرة.</p>
+      </div>
+      <div class="bento">
+        <a class="bento-card bento-wide reveal" href="#try">
+          <span class="bento-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6.5c.8-.3 14.6-.4 19.8.2 1.7.2 2.8 1.6 2.9 3.4.4 14.9.3 29.7-.3 44.6-.1 1.8-1.3 3.1-3 3.2-6.6.3-13.2.3-19.8-.1-1.7-.1-2.9-1.5-3-3.3-.5-15-.6-30-.2-45 .1-1.7 1.5-2.9 3.6-3Z"/><path d="M28.5 51.8c2.3.2 4.7.2 7 0"/><path d="m25.8 31.5 4.6 4.9c3.2-3.6 6.4-7.2 9.6-10.8" stroke="#B4003A"/></svg>
+          </span>
+          <h3>التحقق الفوري</h3>
+          <p>جوال سعودي ومصري وعربي، آيبان، رقم ضريبي، سجل تجاري، هوية سعودية، ورقم قومي مصري مع قراءة بياناته.</p>
+        </a>
+        <a class="bento-card reveal" href="#format">
+          <span class="bento-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15.5c-.3-1.7 1-3 2.8-3.2 15.4-.6 30.8-.6 46.2.1 1.7.1 2.9 1.5 2.8 3.2-.5 11-.5 22 0 33 .1 1.8-1.2 3.1-3 3.2-15.3.5-30.6.5-45.9-.2-1.8-.1-3-1.5-3-3.3-.3-11-.3-21.9.1-32.8Z"/><path d="M7.5 24.5c16.8.5 33.7.5 50.5-.1"/><path d="M14 40.5c3.5.2 7 .2 10.5 0M14 46.5c2 .1 4 .1 6 0" stroke="#B4003A"/></svg>
+          </span>
+          <h3>الآيبان والتنسيق</h3>
+          <p>تنسيق العملات والأرقام بالأرقام العربية أو الغربية، وتحويل الأرقام بين الصيغتين.</p>
+        </a>
+        <a class="bento-card reveal" href="#try">
+          <span class="bento-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 13.2c.2-1.8 1.6-3 3.4-3.1 13.4-.5 26.8-.4 40.2.2 1.8.1 3.1 1.5 3.1 3.4.3 12.3.2 24.7-.3 37-.1 1.8-1.4 3.1-3.2 3.2-13.3.4-26.7.4-40-.2-1.8-.1-3.1-1.5-3.2-3.3-.4-12.4-.4-24.8 0-37.2Z"/><circle cx="21" cy="26" r="5.2"/><path d="M14.5 44.5c1-4.4 3.4-6.6 6.5-6.7 3.1 0 5.5 2.3 6.5 6.6"/><path d="M36 22.5c3.7.2 7.4.2 11.1 0M36 29.5c3 .2 6 .2 9 0M36 42.5c4.4.2 8.7.2 13.1 0" stroke="#B4003A"/></svg>
+          </span>
+          <h3>قراءة الهوية</h3>
+          <p>استخراج تاريخ الميلاد والمحافظة والنوع من الرقم القومي المصري، ونوع الهوية السعودية.</p>
+        </a>
+        <a class="bento-card reveal" href="#hijri">
+          <span class="bento-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16.5c-.2-1.8 1.1-3.1 2.9-3.2 12.7-.5 25.4-.5 38.1.1 1.8.1 3 1.5 3 3.3.3 11.7.3 23.3-.2 35-.1 1.8-1.4 3-3.2 3.1-12.6.4-25.2.4-37.8-.2-1.8-.1-3-1.5-3-3.3-.3-11.6-.3-23.2.2-34.8Z"/><path d="M10.5 25.5c14.3.5 28.7.5 43-.1"/><path d="M20 9.5v7M44 9.5v7"/><path d="M38.5 33.5a8.5 8.5 0 1 0 5.2 11.8 10.5 10.5 0 0 1-5.2-11.8Z" stroke="#B4003A"/></svg>
+          </span>
+          <h3>التقويم الهجري</h3>
+          <p>تحويل دقيق بين الميلادي والهجري في الاتجاهين مع أسماء الشهور العربية.</p>
+        </a>
+        <a class="bento-card reveal" href="#tafqeet">
+          <span class="bento-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="13.5"/><circle cx="24" cy="24" r="8.6" stroke="#B4003A"/><path d="M40.5 33.5c4.6 1 8 4.9 8.1 9.8.1 5.9-4.6 10.6-10.5 10.6-3.4 0-6.4-1.6-8.3-4"/><path d="M38 44.5c2.4-.3 4.8-.4 7.2-.2" stroke="#B4003A"/></svg>
+          </span>
+          <h3>التفقيط</h3>
+          <p>تحويل المبالغ إلى كلمات عربية صحيحة للفواتير والعقود، بكل العملات العربية.</p>
+        </a>
+        <a class="bento-card bento-full reveal" href="#zatca">
+          <span class="bento-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9.5h15v15H9zM40 9.5h15v15H40zM9 40h15v15H9z"/><path d="M15 15.5h3.5v3.5H15zM46 15.5h3.5v3.5H46zM15 46h3.5v3.5H15z" fill="#B4003A" stroke="none"/><path d="M40 40.5h6M52 40.5h3M40 47h3.5M48.5 47H55M40 53.5h8M52.5 53.5H55M33 12.5h3M33 22h3M12 33.5h4M22 33.5h3M33 33.5h5M45 33.5h3" stroke="#B4003A"/></svg>
+          </span>
+          <h3>رموز ZATCA للفوترة</h3>
+          <p>إنشاء رمز QR متوافق مع متطلبات هيئة الزكاة والضريبة والجمارك، وقراءته والتحقق منه.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 1. Validators ===== -->
+  <section class="section section-alt" id="try">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>جرّب بنفسك: التحقق الفوري</h2>
+        <p>اختر نوع التحقق واكتب القيمة — النتيجة تظهر فوراً مع التفاصيل المقروءة منها.</p>
+      </div>
+      <div class="tool-card reveal">
+        <div class="pill-tabs" role="tablist" aria-label="نوع التحقق" id="validator-tabs">
+          <button type="button" role="tab" class="pill-tab is-active" data-validator="saudiPhone" aria-selected="true">جوال سعودي</button>
+          <button type="button" role="tab" class="pill-tab" data-validator="egyptPhone" aria-selected="false">جوال مصري</button>
+          <button type="button" role="tab" class="pill-tab" data-validator="arabPhone" aria-selected="false">جوال عربي</button>
+          <button type="button" role="tab" class="pill-tab" data-validator="iban" aria-selected="false">آيبان IBAN</button>
+          <button type="button" role="tab" class="pill-tab" data-validator="vat" aria-selected="false">رقم ضريبي</button>
+          <button type="button" role="tab" class="pill-tab" data-validator="cr" aria-selected="false">سجل تجاري</button>
+          <button type="button" role="tab" class="pill-tab" data-validator="saudiID" aria-selected="false">هوية سعودية</button>
+          <button type="button" role="tab" class="pill-tab" data-validator="egyptID" aria-selected="false">رقم قومي مصري</button>
+        </div>
+        <label class="field-label" for="validator-input" id="validator-label">رقم الجوال السعودي</label>
+        <input id="validator-input" class="text-input ltr-input" type="text" dir="ltr" autocomplete="off" spellcheck="false" placeholder="0512345678">
+        <p class="field-hint" id="validator-hint">يقبل الصيغ: 05… أو ‎+966…‎ أو الأرقام العربية ٠٥…</p>
+        <div class="sample-row" id="validator-samples"></div>
+        <div id="validator-result" class="result-panel result-tall" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. Formatting ===== -->
+  <section class="section" id="format">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>التنسيق والأرقام</h2>
+        <p>نسّق المبالغ بالعملة والأرقام التي تفضلها، وحوّل الأرقام بين العربية والغربية.</p>
+      </div>
+      <div class="tool-card reveal">
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="fmt-amount">المبلغ</label>
+            <input id="fmt-amount" class="text-input ltr-input" type="number" dir="ltr" inputmode="decimal" step="any" value="1234.5">
+          </div>
+          <div>
+            <label class="field-label" for="fmt-currency">العملة</label>
+            <select id="fmt-currency" class="text-input">
+              <option value="SAR" selected>ريال سعودي (ر.س)</option>
+              <option value="EGP">جنيه مصري (ج.م)</option>
+              <option value="AED">درهم إماراتي (د.إ)</option>
+              <option value="KWD">دينار كويتي (د.ك)</option>
+              <option value="QAR">ريال قطري (ر.ق)</option>
+              <option value="BHD">دينار بحريني (د.ب)</option>
+              <option value="OMR">ريال عماني (ر.ع)</option>
+              <option value="JOD">دينار أردني (د.أ)</option>
+              <option value="USD">دولار أمريكي ($)</option>
+            </select>
+          </div>
+          <div>
+            <span class="field-label" id="fmt-digits-label">شكل الأرقام</span>
+            <div class="pill-tabs pill-tabs-sm" role="group" aria-labelledby="fmt-digits-label">
+              <button type="button" class="pill-tab is-active" data-digits="western" aria-pressed="true">غربية 123</button>
+              <button type="button" class="pill-tab" data-digits="arabic" aria-pressed="false">عربية ١٢٣</button>
+            </div>
+          </div>
+        </div>
+        <div class="output-grid">
+          <div class="output-box">
+            <span class="output-label">المبلغ بالعملة</span>
+            <output id="fmt-currency-out" class="output-value"></output>
+            <button type="button" class="copy-btn copy-btn-light" data-copy-target="fmt-currency-out">نسخ</button>
+          </div>
+          <div class="output-box">
+            <span class="output-label">الرقم منسّقاً</span>
+            <output id="fmt-number-out" class="output-value"></output>
+            <button type="button" class="copy-btn copy-btn-light" data-copy-target="fmt-number-out">نسخ</button>
+          </div>
+          <div class="output-box">
+            <span class="output-label">بالأرقام العربية</span>
+            <output id="fmt-arabic-out" class="output-value"></output>
+            <button type="button" class="copy-btn copy-btn-light" data-copy-target="fmt-arabic-out">نسخ</button>
+          </div>
+          <div class="output-box">
+            <span class="output-label">بالأرقام الغربية</span>
+            <output id="fmt-western-out" class="output-value"></output>
+            <button type="button" class="copy-btn copy-btn-light" data-copy-target="fmt-western-out">نسخ</button>
+          </div>
+        </div>
+
+        <div class="sub-tool">
+          <h3>أدوات نصية سريعة</h3>
+          <div class="form-grid">
+            <div>
+              <label class="field-label" for="text-input">نص عربي للتجربة</label>
+              <input id="text-input" class="text-input" type="text" value="حقيبة المبرمج العربي!" autocomplete="off">
+            </div>
+            <div>
+              <label class="field-label" for="rel-date">وقت نسبي — اختر وقتاً</label>
+              <input id="rel-date" class="text-input ltr-input" type="datetime-local" dir="ltr">
+            </div>
+          </div>
+          <div class="output-grid">
+            <div class="output-box">
+              <span class="output-label">نص مهيأ للبحث (تطبيع)</span>
+              <output id="text-normalized-out" class="output-value"></output>
+            </div>
+            <div class="output-box">
+              <span class="output-label">رابط مختصر (Slug)</span>
+              <output id="text-slug-out" class="output-value"></output>
+            </div>
+            <div class="output-box">
+              <span class="output-label">الوقت النسبي</span>
+              <output id="text-relative-out" class="output-value"></output>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. Hijri ===== -->
+  <section class="section section-alt" id="hijri">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>التحويل الهجري</h2>
+        <p>حوّل بين التاريخ الميلادي والهجري في الاتجاهين.</p>
+      </div>
+      <div class="tool-card reveal">
+        <div class="hijri-grid">
+          <div class="hijri-box">
+            <h3>من الميلادي إلى الهجري</h3>
+            <label class="field-label" for="hijri-greg-input">التاريخ الميلادي</label>
+            <input id="hijri-greg-input" class="text-input ltr-input" type="date" dir="ltr" value="2024-03-11">
+            <div class="sample-row">
+              <button type="button" class="chip-btn" data-greg-sample="2024-03-11">أول رمضان 1445</button>
+              <button type="button" class="chip-btn" data-greg-sample="2025-03-01">أول رمضان 1446</button>
+              <button type="button" class="chip-btn" data-greg-sample="2023-07-19">أول محرم 1445</button>
+            </div>
+            <div id="hijri-greg-result" class="result-panel" aria-live="polite"></div>
+          </div>
+          <div class="hijri-box">
+            <h3>من الهجري إلى الميلادي</h3>
+            <div class="hijri-inputs">
+              <div>
+                <label class="field-label" for="hijri-year">السنة</label>
+                <input id="hijri-year" class="text-input ltr-input" type="number" dir="ltr" inputmode="numeric" value="1445" min="1" max="1600">
+              </div>
+              <div>
+                <label class="field-label" for="hijri-month">الشهر</label>
+                <select id="hijri-month" class="text-input">
+                  <option value="1">محرم</option>
+                  <option value="2">صفر</option>
+                  <option value="3">ربيع الأول</option>
+                  <option value="4">ربيع الثاني</option>
+                  <option value="5">جمادى الأولى</option>
+                  <option value="6">جمادى الثانية</option>
+                  <option value="7">رجب</option>
+                  <option value="8">شعبان</option>
+                  <option value="9" selected>رمضان</option>
+                  <option value="10">شوال</option>
+                  <option value="11">ذو القعدة</option>
+                  <option value="12">ذو الحجة</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="hijri-day">اليوم</label>
+                <input id="hijri-day" class="text-input ltr-input" type="number" dir="ltr" inputmode="numeric" value="1" min="1" max="30">
+              </div>
+            </div>
+            <div class="sample-row">
+              <button type="button" class="chip-btn" data-hijri-sample="1445,9,1">1 رمضان 1445</button>
+              <button type="button" class="chip-btn" data-hijri-sample="1446,1,1">1 محرم 1446</button>
+            </div>
+            <div id="hijri-hijri-result" class="result-panel" aria-live="polite"></div>
+          </div>
+        </div>
+        <p class="fine-print">ملاحظة: قد يختلف التاريخ يوماً واحداً عن تقويم أم القرى الرسمي في بعض الشهور، لأن الحساب هنا يعتمد الخوارزمية الجدولية.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. Tafqeet ===== -->
+  <section class="section" id="tafqeet">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>التفقيط</h2>
+        <p>حوّل أي مبلغ إلى كلمات عربية جاهزة للفواتير والعقود والشيكات.</p>
+      </div>
+      <div class="tool-card reveal">
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="tafqeet-amount">المبلغ</label>
+            <input id="tafqeet-amount" class="text-input ltr-input" type="number" dir="ltr" inputmode="decimal" step="any" min="0" value="1234.5">
+          </div>
+          <div>
+            <label class="field-label" for="tafqeet-currency">العملة</label>
+            <select id="tafqeet-currency" class="text-input">
+              <option value="SAR" selected>ريال سعودي</option>
+              <option value="EGP">جنيه مصري</option>
+              <option value="AED">درهم إماراتي</option>
+              <option value="KWD">دينار كويتي</option>
+              <option value="QAR">ريال قطري</option>
+              <option value="BHD">دينار بحريني</option>
+              <option value="OMR">ريال عماني</option>
+              <option value="JOD">دينار أردني</option>
+              <option value="USD">دولار أمريكي</option>
+            </select>
+          </div>
+        </div>
+        <div class="sample-row">
+          <span class="sample-label">أمثلة:</span>
+          <button type="button" class="chip-btn" data-tafqeet-sample="1234.5">1234.5</button>
+          <button type="button" class="chip-btn" data-tafqeet-sample="1000000">مليون</button>
+          <button type="button" class="chip-btn" data-tafqeet-sample="99.99">99.99</button>
+          <button type="button" class="chip-btn" data-tafqeet-sample="5">5</button>
+        </div>
+        <div class="output-grid">
+          <div class="output-box output-wide">
+            <span class="output-label">التفقيط الكامل</span>
+            <output id="tafqeet-out" class="output-value output-large"></output>
+            <button type="button" class="copy-btn copy-btn-light" data-copy-target="tafqeet-out">نسخ</button>
+          </div>
+          <div class="output-box">
+            <span class="output-label">العدد الصحيح بالكلمات</span>
+            <output id="tafqeet-words-out" class="output-value"></output>
+            <button type="button" class="copy-btn copy-btn-light" data-copy-target="tafqeet-words-out">نسخ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. ZATCA ===== -->
+  <section class="section section-alt" id="zatca">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>رمز ZATCA للفوترة الإلكترونية</h2>
+        <p>املأ بيانات الفاتورة وسيتولد رمز QR بصيغة TLV المعتمدة، مع قراءة راجعة للتحقق من سلامته.</p>
+      </div>
+      <div class="tool-card reveal">
+        <div class="zatca-grid">
+          <form class="zatca-form" id="zatca-form" novalidate>
+            <div>
+              <label class="field-label" for="zatca-seller">اسم البائع</label>
+              <input id="zatca-seller" class="text-input" type="text" value="شركة رؤية" autocomplete="off">
+            </div>
+            <div>
+              <label class="field-label" for="zatca-vat">الرقم الضريبي</label>
+              <input id="zatca-vat" class="text-input ltr-input" type="text" dir="ltr" inputmode="numeric" value="310122393500003" autocomplete="off">
+            </div>
+            <div>
+              <label class="field-label" for="zatca-timestamp">وقت الفاتورة</label>
+              <input id="zatca-timestamp" class="text-input ltr-input" type="datetime-local" dir="ltr" value="2026-12-05T02:44">
+            </div>
+            <div class="form-grid form-grid-2">
+              <div>
+                <label class="field-label" for="zatca-total">الإجمالي شامل الضريبة</label>
+                <input id="zatca-total" class="text-input ltr-input" type="number" dir="ltr" inputmode="decimal" step="0.01" min="0" value="115.00">
+              </div>
+              <div>
+                <label class="field-label" for="zatca-vattotal">قيمة الضريبة</label>
+                <input id="zatca-vattotal" class="text-input ltr-input" type="number" dir="ltr" inputmode="decimal" step="0.01" min="0" value="15.00">
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary" id="zatca-generate">إنشاء الرمز</button>
+          </form>
+          <div class="zatca-output">
+            <canvas id="zatca-canvas" width="264" height="264" role="img" aria-label="رمز QR الناتج لبيانات الفاتورة"></canvas>
+            <p class="zatca-status" id="zatca-status" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="output-box output-wide">
+          <span class="output-label">الناتج بصيغة Base64</span>
+          <output id="zatca-base64-out" class="output-value output-mono" dir="ltr"></output>
+          <button type="button" class="copy-btn copy-btn-light" data-copy-target="zatca-base64-out">نسخ</button>
+        </div>
+        <div id="zatca-parseback" class="result-panel result-tall" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. Code ===== -->
+  <section class="section section-dark" id="code">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>الكود</h2>
+        <p>نفس الدوال ونفس النتائج في كل لغة. اختر لغتك وانسخ المثال.</p>
+      </div>
+      <div class="code-card reveal">
+        <div class="pill-tabs pill-tabs-dark" role="tablist" aria-label="لغة البرمجة" id="code-tabs">
+          <button type="button" role="tab" class="pill-tab is-active" data-code="node" aria-selected="true" dir="ltr">Node / TS</button>
+          <button type="button" role="tab" class="pill-tab" data-code="laravel" aria-selected="false" dir="ltr">Laravel</button>
+          <button type="button" role="tab" class="pill-tab" data-code="python" aria-selected="false" dir="ltr">Python</button>
+          <button type="button" role="tab" class="pill-tab" data-code="dart" aria-selected="false" dir="ltr">Dart / Flutter</button>
+          <button type="button" role="tab" class="pill-tab" data-code="react" aria-selected="false" dir="ltr">React</button>
+          <button type="button" role="tab" class="pill-tab" data-code="vue" aria-selected="false" dir="ltr">Vue</button>
+        </div>
+        <div class="code-panels">
+          <div class="code-panel is-active" data-code-panel="node" role="tabpanel">
+            <button type="button" class="copy-btn copy-btn-code" data-copy-target="code-node">نسخ الكود</button>
+            <pre dir="ltr"><code id="code-node">import {
+  isSaudiPhone,
+  parseEgyptNationalID,
+  tafqeet,
+  gregorianToHijri,
+} from 'roeia-arab-dev-kit';
+
+isSaudiPhone('0512345678');            // true
+isSaudiPhone('٠٥١٢٣٤٥٦٧٨');            // true — الأرقام العربية مقبولة
+
+const id = parseEgyptNationalID('29005150112315');
+// { valid: true, birthDate: '1990-05-15',
+//   gender: 'male', governorate: 'القاهرة' }
+
+tafqeet(1234.5, 'SAR');
+// «فقط ألف ومئتان وأربعة وثلاثون ريالاً سعودياً وخمسون هللة لا غير»
+
+gregorianToHijri('2024-03-11').formatted; // «1 رمضان 1445 هـ»</code></pre>
+          </div>
+          <div class="code-panel" data-code-panel="laravel" role="tabpanel" hidden>
+            <button type="button" class="copy-btn copy-btn-code" data-copy-target="code-laravel">نسخ الكود</button>
+            <pre dir="ltr"><code id="code-laravel">&lt;?php
+// قواعد تحقق جاهزة داخل Laravel
+$request-&gt;validate([
+    'phone'       =&gt; ['required', 'saudi_phone'],
+    'iban'        =&gt; ['required', 'arab_iban'],
+    'vat'         =&gt; ['required', 'saudi_vat'],
+    'national_id' =&gt; ['required', 'egypt_national_id'],
+]);
+
+// أو عبر الـ Facade مباشرة
+use Roeia\ArabDevKit\Laravel\Facades\ArabDevKit;
+
+ArabDevKit::tafqeet(1234.5, 'SAR');
+// «فقط ألف ومئتان وأربعة وثلاثون ريالاً سعودياً وخمسون هللة لا غير»
+
+ArabDevKit::parseEgyptNationalID('29005150112315')['governorate'];
+// «القاهرة»</code></pre>
+          </div>
+          <div class="code-panel" data-code-panel="python" role="tabpanel" hidden>
+            <button type="button" class="copy-btn copy-btn-code" data-copy-target="code-python">نسخ الكود</button>
+            <pre dir="ltr"><code id="code-python">from roeia_arab_dev_kit import (
+    is_saudi_phone,
+    parse_egypt_national_id,
+    tafqeet,
+    gregorian_to_hijri,
+)
+
+is_saudi_phone("0512345678")  # True
+
+person = parse_egypt_national_id("29005150112315")
+# {'valid': True, 'birth_date': '1990-05-15',
+#  'gender': 'male', 'governorate': 'القاهرة'}
+
+tafqeet(1234.5, "SAR")
+# «فقط ألف ومئتان وأربعة وثلاثون ريالاً سعودياً وخمسون هللة لا غير»
+
+gregorian_to_hijri("2024-03-11")["formatted"]  # «1 رمضان 1445 هـ»</code></pre>
+          </div>
+          <div class="code-panel" data-code-panel="dart" role="tabpanel" hidden>
+            <button type="button" class="copy-btn copy-btn-code" data-copy-target="code-dart">نسخ الكود</button>
+            <pre dir="ltr"><code id="code-dart">import 'package:roeia_arab_dev_kit/roeia_arab_dev_kit.dart';
+
+void main() {
+  final ok = isSaudiPhone('0512345678'); // true
+
+  final id = parseEgyptNationalID('29005150112315');
+  // id.governorate → «القاهرة», id.birthDate → 1990-05-15
+
+  final words = tafqeet(1234.5); // العملة الافتراضية: ريال سعودي
+  // «فقط ألف ومئتان وأربعة وثلاثون ريالاً سعودياً وخمسون هللة لا غير»
+
+  // داخل نموذج Flutter:
+  // validator: (v) =&gt; isSaudiPhone(v ?? '') ? null : 'رقم جوال غير صحيح'
+}</code></pre>
+          </div>
+          <div class="code-panel" data-code-panel="react" role="tabpanel" hidden>
+            <button type="button" class="copy-btn copy-btn-code" data-copy-target="code-react">نسخ الكود</button>
+            <pre dir="ltr"><code id="code-react">import { useState } from 'react';
+import { useSaudiPhone } from 'roeia-arab-dev-kit/react';
+
+export function PhoneField() {
+  const [value, setValue] = useState('');
+  const phone = useSaudiPhone(value);
+
+  return (
+    &lt;div&gt;
+      &lt;input
+        dir="ltr"
+        value={value}
+        onChange={(e) =&gt; setValue(e.target.value)}
+        placeholder="05xxxxxxxx"
+      /&gt;
+      {value &amp;&amp; (
+        &lt;p&gt;{phone.valid ? `صحيح: ${phone.e164}` : 'رقم غير صحيح'}&lt;/p&gt;
+      )}
+    &lt;/div&gt;
+  );
+}</code></pre>
+          </div>
+          <div class="code-panel" data-code-panel="vue" role="tabpanel" hidden>
+            <button type="button" class="copy-btn copy-btn-code" data-copy-target="code-vue">نسخ الكود</button>
+            <pre dir="ltr"><code id="code-vue">&lt;script setup&gt;
+import { ref } from 'vue';
+import { useSaudiPhone } from 'roeia-arab-dev-kit/vue';
+
+const value = ref('');
+const { valid, e164 } = useSaudiPhone(value);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;input dir="ltr" v-model="value" placeholder="05xxxxxxxx" /&gt;
+  &lt;p v-if="value"&gt;
+    {{ valid ? `صحيح: ${e164}` : 'رقم غير صحيح' }}
+  &lt;/p&gt;
+&lt;/template&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 7. Install ===== -->
+  <section class="section" id="install">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>التثبيت</h2>
+        <p>ثبّت الحقيبة بأداة الحزم الخاصة بلغتك، وابدأ الاستخدام مباشرة.</p>
+      </div>
+      <div class="tool-card reveal">
+        <div class="pill-tabs" role="tablist" aria-label="مدير الحزم" id="install-tabs">
+          <button type="button" role="tab" class="pill-tab is-active" data-install="npm" aria-selected="true" dir="ltr">npm</button>
+          <button type="button" role="tab" class="pill-tab" data-install="composer" aria-selected="false" dir="ltr">Composer</button>
+          <button type="button" role="tab" class="pill-tab" data-install="pip" aria-selected="false" dir="ltr">pip</button>
+          <button type="button" role="tab" class="pill-tab" data-install="pub" aria-selected="false" dir="ltr">pub.dev</button>
+        </div>
+        <div class="install-panels">
+          <div class="install-panel is-active" data-install-panel="npm" role="tabpanel">
+            <div class="install-line">
+              <code dir="ltr" id="install-npm">npm install roeia-arab-dev-kit</code>
+              <button type="button" class="copy-btn copy-btn-light" data-copy-target="install-npm">نسخ</button>
+            </div>
+            <p class="install-example">مثال سريع: <code dir="ltr">import { isSaudiPhone } from 'roeia-arab-dev-kit';</code></p>
+          </div>
+          <div class="install-panel" data-install-panel="composer" role="tabpanel" hidden>
+            <div class="install-line">
+              <code dir="ltr" id="install-composer">composer require roeia/arab-dev-kit</code>
+              <button type="button" class="copy-btn copy-btn-light" data-copy-target="install-composer">نسخ</button>
+            </div>
+            <p class="install-example">في Laravel تُسجَّل قواعد التحقق تلقائياً: <code dir="ltr">'phone' =&gt; ['saudi_phone']</code></p>
+          </div>
+          <div class="install-panel" data-install-panel="pip" role="tabpanel" hidden>
+            <div class="install-line">
+              <code dir="ltr" id="install-pip">pip install roeia-arab-dev-kit</code>
+              <button type="button" class="copy-btn copy-btn-light" data-copy-target="install-pip">نسخ</button>
+            </div>
+            <p class="install-example">مثال سريع: <code dir="ltr">from roeia_arab_dev_kit import is_saudi_phone</code></p>
+          </div>
+          <div class="install-panel" data-install-panel="pub" role="tabpanel" hidden>
+            <div class="install-line">
+              <code dir="ltr" id="install-pub">flutter pub add roeia_arab_dev_kit</code>
+              <button type="button" class="copy-btn copy-btn-light" data-copy-target="install-pub">نسخ</button>
+            </div>
+            <p class="install-example">مثال سريع: <code dir="ltr">import 'package:roeia_arab_dev_kit/roeia_arab_dev_kit.dart';</code></p>
+          </div>
+        </div>
+        <div class="open-source-strip">
+          <img src="logo-navy.svg" alt="شعار شركة رؤية" class="strip-logo" width="110" height="49">
+          <p>حقيبة مفتوحة المصدر برخصة <span dir="ltr">MIT</span> — استخدمها بحرية في مشاريعك التجارية والشخصية، وساهم في تطويرها على <a href="https://github.com/roieaapps-collab/roeia-arab-dev-kit" target="_blank" rel="noopener">GitHub</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <img src="logo.svg" alt="شعار شركة رؤية" class="footer-logo" width="120" height="53">
+    <p class="footer-credit">من <a href="https://roeia.com" target="_blank" rel="noopener">شركة رؤية</a> — نصمم ونبرمج التطبيقات والمتاجر والمواقع.</p>
+    <div class="footer-links">
+      <a href="https://github.com/roieaapps-collab/roeia-arab-dev-kit" target="_blank" rel="noopener">المشروع على GitHub</a>
+      <a href="https://roeia.com" target="_blank" rel="noopener">roeia.com</a>
+      <span>رخصة MIT</span>
+    </div>
+  </div>
+</footer>
+
+<script src="qrcode.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

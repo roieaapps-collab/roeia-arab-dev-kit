@@ -1,0 +1,887 @@
+{
+  "_comment": "Shared parity vectors for Roeia Arab Dev Kit. Every port (JS, PHP, Laravel rules, Python, Dart) must pass these exact cases.",
+  "arabPhone": [
+    {
+      "expected": {
+        "country": "SA",
+        "e164": "+966512345678",
+        "local": "0512345678",
+        "valid": true
+      },
+      "input": "0512345678"
+    },
+    {
+      "expected": {
+        "country": "EG",
+        "e164": "+201012345678",
+        "local": "01012345678",
+        "valid": true
+      },
+      "input": "+201012345678"
+    },
+    {
+      "expected": {
+        "country": "AE",
+        "e164": "+971501234567",
+        "local": "0501234567",
+        "valid": true
+      },
+      "input": "+971501234567"
+    },
+    {
+      "expected": {
+        "country": "KW",
+        "e164": "+96551234567",
+        "local": "51234567",
+        "valid": true
+      },
+      "input": "+96551234567"
+    },
+    {
+      "expected": {
+        "country": "QA",
+        "e164": "+97455123456",
+        "local": "55123456",
+        "valid": true
+      },
+      "input": "+97455123456"
+    },
+    {
+      "expected": {
+        "country": "JO",
+        "e164": "+962791234567",
+        "local": "0791234567",
+        "valid": true
+      },
+      "input": "+962791234567"
+    },
+    {
+      "expected": {
+        "country": null,
+        "e164": null,
+        "local": null,
+        "valid": false
+      },
+      "input": "+96651234567"
+    },
+    {
+      "expected": {
+        "country": null,
+        "e164": null,
+        "local": null,
+        "valid": false
+      },
+      "input": "12345"
+    },
+    {
+      "input": "966512345678",
+      "expected": {
+        "valid": false,
+        "country": null,
+        "e164": null,
+        "local": null
+      }
+    }
+  ],
+  "arabicDigits": [
+    {
+      "expected": "١٢٣٤٥٦٧٨٩٠",
+      "input": "1234567890"
+    },
+    {
+      "expected": "رقم ٤٢",
+      "input": "رقم 42"
+    },
+    {
+      "expected": "٢٠٢٦",
+      "input": 2026
+    }
+  ],
+  "arabicSlug": [
+    {
+      "expected": "حقيبه-المبرمج-العربي",
+      "input": "حقيبة المبرمج العربي"
+    },
+    {
+      "expected": "افضل-10-ادوات",
+      "input": "أفضل 10 أدوات!"
+    },
+    {
+      "expected": "hello-world-عربي",
+      "input": "Hello World عربي"
+    }
+  ],
+  "egyptNationalID": [
+    {
+      "expected": {
+        "birthDate": "1990-05-15",
+        "gender": "male",
+        "governorate": "القاهرة",
+        "governorateCode": "01",
+        "valid": true
+      },
+      "input": "29005150112315"
+    },
+    {
+      "expected": {
+        "birthDate": "2001-01-01",
+        "gender": "female",
+        "governorate": "الجيزة",
+        "governorateCode": "21",
+        "valid": true
+      },
+      "input": "30101012145628"
+    },
+    {
+      "expected": {
+        "birthDate": "1985-12-31",
+        "gender": "male",
+        "governorate": "الإسكندرية",
+        "governorateCode": "02",
+        "valid": true
+      },
+      "input": "28512310298733"
+    },
+    {
+      "expected": {
+        "birthDate": null,
+        "gender": null,
+        "governorate": null,
+        "governorateCode": null,
+        "valid": false
+      },
+      "input": "29005159912315"
+    },
+    {
+      "expected": {
+        "birthDate": null,
+        "gender": null,
+        "governorate": null,
+        "governorateCode": null,
+        "valid": false
+      },
+      "input": "29013320112315"
+    },
+    {
+      "expected": {
+        "birthDate": null,
+        "gender": null,
+        "governorate": null,
+        "governorateCode": null,
+        "valid": false
+      },
+      "input": "49005150112315"
+    },
+    {
+      "expected": {
+        "birthDate": null,
+        "gender": null,
+        "governorate": null,
+        "governorateCode": null,
+        "valid": false
+      },
+      "input": "2900515011231"
+    }
+  ],
+  "egyptPhone": [
+    {
+      "expected": true,
+      "input": "01012345678"
+    },
+    {
+      "expected": true,
+      "input": "01112345678"
+    },
+    {
+      "expected": true,
+      "input": "01212345678"
+    },
+    {
+      "expected": true,
+      "input": "01512345678"
+    },
+    {
+      "expected": true,
+      "input": "+201012345678"
+    },
+    {
+      "expected": true,
+      "input": "00201012345678"
+    },
+    {
+      "expected": true,
+      "input": "٠١٠١٢٣٤٥٦٧٨"
+    },
+    {
+      "expected": false,
+      "input": "01312345678"
+    },
+    {
+      "expected": false,
+      "input": "0101234567"
+    },
+    {
+      "expected": false,
+      "input": "0512345678"
+    }
+  ],
+  "englishDigits": [
+    {
+      "expected": "1234567890",
+      "input": "١٢٣٤٥٦٧٨٩٠"
+    },
+    {
+      "expected": "12345",
+      "input": "۱۲۳۴۵"
+    },
+    {
+      "expected": "0512",
+      "input": "٠٥١٢"
+    }
+  ],
+  "formatCurrency": [
+    {
+      "amount": 1234.5,
+      "currency": "SAR",
+      "digits": "western",
+      "expected": "1,234.50 ر.س"
+    },
+    {
+      "amount": 1234.5,
+      "currency": "SAR",
+      "digits": "arabic",
+      "expected": "١٬٢٣٤٫٥٠ ر.س"
+    },
+    {
+      "amount": 99,
+      "currency": "EGP",
+      "digits": "western",
+      "expected": "99.00 ج.م"
+    },
+    {
+      "amount": 10.5,
+      "currency": "KWD",
+      "digits": "western",
+      "expected": "10.500 د.ك"
+    },
+    {
+      "amount": 1000000,
+      "currency": "AED",
+      "digits": "western",
+      "expected": "1,000,000.00 د.إ"
+    },
+    {
+      "amount": 50,
+      "currency": "USD",
+      "digits": "western",
+      "expected": "50.00 $"
+    }
+  ],
+  "formatIBAN": [
+    {
+      "expected": "SA03 8000 0000 6080 1016 7519",
+      "input": "SA0380000000608010167519"
+    },
+    {
+      "expected": "EG38 0019 0005 0000 0000 2631 8000 2",
+      "input": "eg380019000500000000263180002"
+    }
+  ],
+  "formatNumber": [
+    {
+      "decimals": 2,
+      "digits": "western",
+      "expected": "1,234,567.89",
+      "input": 1234567.89
+    },
+    {
+      "decimals": 2,
+      "digits": "arabic",
+      "expected": "١٬٢٣٤٬٥٦٧٫٨٩",
+      "input": 1234567.89
+    },
+    {
+      "decimals": 0,
+      "digits": "western",
+      "expected": "1,000",
+      "input": 1000
+    },
+    {
+      "decimals": 2,
+      "digits": "western",
+      "expected": "99.50",
+      "input": 99.5
+    },
+    {
+      "decimals": 2,
+      "digits": "western",
+      "expected": "-1,234.50",
+      "input": -1234.5
+    }
+  ],
+  "formatPhone": [
+    {
+      "expected": "+966 512 345 678",
+      "input": "0512345678",
+      "style": "intl"
+    },
+    {
+      "expected": "0512 345 678",
+      "input": "0512345678",
+      "style": "local"
+    },
+    {
+      "expected": "+20 101 234 5678",
+      "input": "01012345678",
+      "style": "intl"
+    },
+    {
+      "expected": "0101 234 5678",
+      "input": "01012345678",
+      "style": "local"
+    },
+    {
+      "expected": "+965 5123 4567",
+      "input": "+96551234567",
+      "style": "intl"
+    },
+    {
+      "expected": "123",
+      "input": "123",
+      "style": "intl"
+    }
+  ],
+  "gregorianToHijri": [
+    {
+      "expected": {
+        "day": 1,
+        "formatted": "1 رمضان 1445 هـ",
+        "month": 9,
+        "monthName": "رمضان",
+        "year": 1445
+      },
+      "input": "2024-03-11"
+    },
+    {
+      "expected": {
+        "day": 1,
+        "formatted": "1 رمضان 1446 هـ",
+        "month": 9,
+        "monthName": "رمضان",
+        "year": 1446
+      },
+      "input": "2025-03-01"
+    },
+    {
+      "expected": {
+        "day": 1,
+        "formatted": "1 محرم 1445 هـ",
+        "month": 1,
+        "monthName": "محرم",
+        "year": 1445
+      },
+      "input": "2023-07-19"
+    },
+    {
+      "expected": {
+        "day": 24,
+        "formatted": "24 رمضان 1420 هـ",
+        "month": 9,
+        "monthName": "رمضان",
+        "year": 1420
+      },
+      "input": "2000-01-01"
+    }
+  ],
+  "hijriToGregorian": [
+    {
+      "expected": "2024-03-11",
+      "input": {
+        "day": 1,
+        "month": 9,
+        "year": 1445
+      }
+    },
+    {
+      "expected": "2025-03-01",
+      "input": {
+        "day": 1,
+        "month": 9,
+        "year": 1446
+      }
+    },
+    {
+      "expected": "2023-07-19",
+      "input": {
+        "day": 1,
+        "month": 1,
+        "year": 1445
+      }
+    },
+    {
+      "expected": "2000-01-01",
+      "input": {
+        "day": 24,
+        "month": 9,
+        "year": 1420
+      }
+    }
+  ],
+  "iban": [
+    {
+      "expected": {
+        "country": "SA",
+        "valid": true
+      },
+      "input": "SA0380000000608010167519"
+    },
+    {
+      "expected": {
+        "country": "EG",
+        "valid": true
+      },
+      "input": "EG380019000500000000263180002"
+    },
+    {
+      "expected": {
+        "country": "AE",
+        "valid": true
+      },
+      "input": "AE070331234567890123456"
+    },
+    {
+      "expected": {
+        "country": "KW",
+        "valid": true
+      },
+      "input": "KW81CBKU0000000000001234560101"
+    },
+    {
+      "expected": {
+        "country": "QA",
+        "valid": true
+      },
+      "input": "QA58DOHB00001234567890ABCDEFG"
+    },
+    {
+      "expected": {
+        "country": "SA",
+        "valid": false
+      },
+      "input": "SA0380000000608010167518"
+    },
+    {
+      "expected": {
+        "country": null,
+        "valid": false
+      },
+      "input": "XX123456789"
+    },
+    {
+      "expected": {
+        "country": "SA",
+        "valid": false
+      },
+      "input": "SA123"
+    }
+  ],
+  "normalizeArabic": [
+    {
+      "expected": "احمد",
+      "input": "أَحْمَد"
+    },
+    {
+      "expected": "مدرسه",
+      "input": "مدرسة"
+    },
+    {
+      "expected": "علي",
+      "input": "على"
+    },
+    {
+      "expected": "احمد",
+      "input": "أحمـــد"
+    },
+    {
+      "expected": "رقم 123",
+      "input": "رقم ١٢٣"
+    },
+    {
+      "expected": "اسلام اباد",
+      "input": "إسلام   آباد"
+    },
+    {
+      "expected": "مومن",
+      "input": "مؤمن"
+    },
+    {
+      "expected": "سايل",
+      "input": "سائل"
+    }
+  ],
+  "numberToArabicWords": [
+    {
+      "expected": "صفر",
+      "input": 0
+    },
+    {
+      "expected": "واحد",
+      "input": 1
+    },
+    {
+      "expected": "اثنان",
+      "input": 2
+    },
+    {
+      "expected": "أحد عشر",
+      "input": 11
+    },
+    {
+      "expected": "اثنا عشر",
+      "input": 12
+    },
+    {
+      "expected": "واحد وعشرون",
+      "input": 21
+    },
+    {
+      "expected": "تسعة وتسعون",
+      "input": 99
+    },
+    {
+      "expected": "مئة",
+      "input": 100
+    },
+    {
+      "expected": "مئة وواحد",
+      "input": 101
+    },
+    {
+      "expected": "مئة وخمسة عشر",
+      "input": 115
+    },
+    {
+      "expected": "مئتان",
+      "input": 200
+    },
+    {
+      "expected": "ثلاثمئة",
+      "input": 300
+    },
+    {
+      "expected": "ألف",
+      "input": 1000
+    },
+    {
+      "expected": "ألفان",
+      "input": 2000
+    },
+    {
+      "expected": "ثلاثة آلاف",
+      "input": 3000
+    },
+    {
+      "expected": "أحد عشر ألفاً",
+      "input": 11000
+    },
+    {
+      "expected": "مئة ألف",
+      "input": 100000
+    },
+    {
+      "expected": "مليون",
+      "input": 1000000
+    },
+    {
+      "expected": "مليونان",
+      "input": 2000000
+    },
+    {
+      "expected": "مليون ومئتان وأربعة وثلاثون ألفاً وخمسمئة وسبعة وستون",
+      "input": 1234567
+    },
+    {
+      "expected": "مليار",
+      "input": 1000000000
+    }
+  ],
+  "relativeTime": [
+    {
+      "date": "2026-12-05T02:04:55Z",
+      "expected": "الآن",
+      "now": "2026-12-05T02:05:00Z"
+    },
+    {
+      "date": "2026-12-05T02:04:00Z",
+      "expected": "منذ دقيقة",
+      "now": "2026-12-05T02:05:00Z"
+    },
+    {
+      "date": "2026-12-05T02:03:00Z",
+      "expected": "منذ دقيقتان",
+      "now": "2026-12-05T02:05:00Z"
+    },
+    {
+      "date": "2026-12-05T02:00:00Z",
+      "expected": "منذ ٥ دقائق",
+      "now": "2026-12-05T02:05:00Z"
+    },
+    {
+      "date": "2026-12-05T01:50:00Z",
+      "expected": "منذ ١٥ دقيقة",
+      "now": "2026-12-05T02:05:00Z"
+    },
+    {
+      "date": "2026-12-05T01:05:00Z",
+      "expected": "منذ ساعة",
+      "now": "2026-12-05T02:05:00Z"
+    },
+    {
+      "date": "2026-12-05T00:05:00Z",
+      "expected": "منذ ساعتان",
+      "now": "2026-12-05T02:05:00Z"
+    },
+    {
+      "date": "2026-12-04T02:05:00Z",
+      "expected": "منذ يوم",
+      "now": "2026-12-05T02:05:00Z"
+    },
+    {
+      "date": "2026-12-02T02:05:00Z",
+      "expected": "منذ ٣ أيام",
+      "now": "2026-12-05T02:05:00Z"
+    },
+    {
+      "date": "2026-11-05T02:05:00Z",
+      "expected": "منذ شهر",
+      "now": "2026-12-05T02:05:00Z"
+    },
+    {
+      "date": "2025-12-05T02:05:00Z",
+      "expected": "منذ سنة",
+      "now": "2026-12-05T02:05:00Z"
+    },
+    {
+      "date": "2026-12-05T04:05:00Z",
+      "expected": "بعد ساعتين",
+      "now": "2026-12-05T02:05:00Z"
+    }
+  ],
+  "saudiCR": [
+    {
+      "expected": true,
+      "input": "1010123456"
+    },
+    {
+      "expected": false,
+      "input": "101012345"
+    },
+    {
+      "expected": false,
+      "input": "10101234567"
+    },
+    {
+      "expected": false,
+      "input": "101012345a"
+    }
+  ],
+  "saudiIBAN": [
+    {
+      "expected": true,
+      "input": "SA0380000000608010167519"
+    },
+    {
+      "expected": true,
+      "input": "SA03 8000 0000 6080 1016 7519"
+    },
+    {
+      "expected": true,
+      "input": "sa0380000000608010167519"
+    },
+    {
+      "expected": false,
+      "input": "SA0380000000608010167518"
+    },
+    {
+      "expected": false,
+      "input": "EG380019000500000000263180002"
+    },
+    {
+      "expected": false,
+      "input": "SA038000000060801016751"
+    }
+  ],
+  "saudiID": [
+    {
+      "expected": {
+        "type": "citizen",
+        "valid": true
+      },
+      "input": "1234567897"
+    },
+    {
+      "expected": {
+        "type": "resident",
+        "valid": true
+      },
+      "input": "2345678912"
+    },
+    {
+      "expected": {
+        "type": null,
+        "valid": false
+      },
+      "input": "1234567890"
+    },
+    {
+      "expected": {
+        "type": null,
+        "valid": false
+      },
+      "input": "3234567897"
+    },
+    {
+      "expected": {
+        "type": null,
+        "valid": false
+      },
+      "input": "123456789"
+    }
+  ],
+  "saudiPhone": [
+    {
+      "expected": true,
+      "input": "0512345678"
+    },
+    {
+      "expected": true,
+      "input": "512345678"
+    },
+    {
+      "expected": true,
+      "input": "+966512345678"
+    },
+    {
+      "expected": true,
+      "input": "00966512345678"
+    },
+    {
+      "expected": true,
+      "input": "٠٥١٢٣٤٥٦٧٨"
+    },
+    {
+      "expected": true,
+      "input": "05 1234 5678"
+    },
+    {
+      "expected": false,
+      "input": "0412345678"
+    },
+    {
+      "expected": false,
+      "input": "051234567"
+    },
+    {
+      "expected": false,
+      "input": "+966412345678"
+    },
+    {
+      "expected": false,
+      "input": "01012345678"
+    },
+    {
+      "expected": false,
+      "input": ""
+    }
+  ],
+  "saudiVAT": [
+    {
+      "expected": true,
+      "input": "310122393500003"
+    },
+    {
+      "expected": true,
+      "input": "300000000000003"
+    },
+    {
+      "expected": false,
+      "input": "310122393500004"
+    },
+    {
+      "expected": false,
+      "input": "410122393500003"
+    },
+    {
+      "expected": false,
+      "input": "31012239350003"
+    },
+    {
+      "expected": true,
+      "input": "٣١٠١٢٢٣٩٣٥٠٠٠٠٣"
+    }
+  ],
+  "tafqeet": [
+    {
+      "amount": 1234.5,
+      "currency": "SAR",
+      "expected": "فقط ألف ومئتان وأربعة وثلاثون ريالاً سعودياً وخمسون هللة لا غير"
+    },
+    {
+      "amount": 1,
+      "currency": "SAR",
+      "expected": "فقط ريال سعودي واحد لا غير"
+    },
+    {
+      "amount": 2,
+      "currency": "SAR",
+      "expected": "فقط ريالان سعوديان لا غير"
+    },
+    {
+      "amount": 5,
+      "currency": "SAR",
+      "expected": "فقط خمسة ريالات سعودية لا غير"
+    },
+    {
+      "amount": 100,
+      "currency": "EGP",
+      "expected": "فقط مئة جنيه مصري لا غير"
+    },
+    {
+      "amount": 0.5,
+      "currency": "SAR",
+      "expected": "فقط خمسون هللة لا غير"
+    },
+    {
+      "amount": 10.5,
+      "currency": "KWD",
+      "expected": "فقط عشرة دنانير كويتية وخمسمئة فلس لا غير"
+    },
+    {
+      "amount": 99.99,
+      "currency": "AED",
+      "expected": "فقط تسعة وتسعون درهماً إماراتياً وتسعة وتسعون فلساً لا غير"
+    },
+    {
+      "amount": 1000,
+      "currency": "QAR",
+      "expected": "فقط ألف ريال قطري لا غير"
+    },
+    {
+      "amount": 3.03,
+      "currency": "EGP",
+      "expected": "فقط ثلاثة جنيهات مصرية وثلاثة قروش لا غير"
+    }
+  ],
+  "zatcaQR": [
+    {
+      "expected": "ARHYtNix2YPYqSDYsdik2YrYqQIPMzEwMTIyMzkzNTAwMDAzAxkyMDI2LTEyLTA1VDAyOjQ0OjAwKzAzOjAwBAYxMTUuMDAFBTE1LjAw",
+      "input": {
+        "sellerName": "شركة رؤية",
+        "timestamp": "2026-12-05T02:44:00+03:00",
+        "total": "115.00",
+        "vatNumber": "310122393500003",
+        "vatTotal": "15.00"
+      }
+    }
+  ]
+}

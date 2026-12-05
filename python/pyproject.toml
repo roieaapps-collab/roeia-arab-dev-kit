@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roeia-arab-dev-kit"
+version = "1.0.0"
+description = "Arabic developer utilities for Saudi and Egyptian apps: phone/IBAN/ID validators, Hijri dates, tafqeet, ZATCA QR, Arabic text helpers."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Roeia", email = "info@roeia.com" }]
+keywords = ["arabic", "saudi-arabia", "egypt", "hijri", "zatca", "tafqeet", "iban", "validators", "rtl"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://roeia.com"
+Repository = "https://github.com/roieaapps-collab/roeia-arab-dev-kit"
+
+[tool.setuptools.packages.find]
+where = ["src"]
