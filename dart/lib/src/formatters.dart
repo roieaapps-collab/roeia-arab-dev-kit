@@ -102,14 +102,16 @@ String formatNumber(
   if (decimals < 0 || decimals > 15) {
     throw ArgumentError('decimals must be between 0 and 15');
   }
-  final factor = math.pow(10, decimals).toInt();
-  final scaled = (value.abs() * factor).round();
-  final intPart = scaled ~/ factor;
-  final fracPart = scaled % factor;
+  // Round the way JS Number.prototype.toFixed does: on the exact
+  // binary value, so 2.675 -> '2.67' (its stored value is slightly
+  // below 2.675). Multiplying first would round 267.5 up to 2.68.
   final sign = value < 0 ? '-' : '';
-  var formatted = '$sign${_groupThousands(intPart.toString())}';
-  if (decimals > 0) {
-    formatted += '.${fracPart.toString().padLeft(decimals, '0')}';
+  final fixed = value.abs().toStringAsFixed(decimals);
+  final dot = fixed.indexOf('.');
+  final intDigits = dot == -1 ? fixed : fixed.substring(0, dot);
+  var formatted = '$sign${_groupThousands(intDigits)}';
+  if (dot != -1) {
+    formatted += fixed.substring(dot);
   }
   if (digits == 'arabic') {
     formatted = toArabicDigitsStr(formatted)
